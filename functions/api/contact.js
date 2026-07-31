@@ -32,7 +32,7 @@ export async function onRequestPost(context) {
         },
         body: JSON.stringify({
           from: 'aTech <noreply@atechoutlet.com>',
-          to: ['andy@atechoutlet.com'],
+          to: ['atechsourcing@outlook.com'],
           subject: `New ${formName} — atechoutlet.com`,
           html,
         }),
