@@ -189,6 +189,7 @@
           <textarea name="needs" placeholder="What do you need? (models, conditions, quantities)" rows="4" required></textarea>
           <button type="submit" class="submit-btn">Send Inquiry</button>
           <div class="form-success" id="buy-success">Message sent. We'll get back to you within 24 hours.</div>
+          <div class="form-error">Could not send. Email us directly at <a href="mailto:atechsourcing@outlook.com">atechsourcing@outlook.com</a>.</div>
         </form>
       </div>
     </div>
@@ -210,13 +211,18 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         }).then(function(r) {
+          var ok = form.querySelector('.form-success');
+          var bad = form.querySelector('.form-error');
+          bad.classList.remove('show');
           if (r.ok) {
             form.reset();
-            form.querySelector('.form-success').classList.add('show');
-            setTimeout(function() {
-              form.querySelector('.form-success').classList.remove('show');
-            }, 5000);
+            ok.classList.add('show');
+            setTimeout(function() { ok.classList.remove('show'); }, 5000);
+          } else {
+            bad.classList.add('show');
           }
+        }).catch(function() {
+          form.querySelector('.form-error').classList.add('show');
         });
       });
     });

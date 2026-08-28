@@ -530,3 +530,22 @@ footer {
     padding: 60px 24px;
   }
 }
+
+.form-error {
+  display: none;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.form-error.show {
+  display: block;
+}
+
+.form-error a {
+  color: #ef4444;
+  text-decoration: underline;
+}
